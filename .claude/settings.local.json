@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v -E '\\\\.\\(dll|pdb|cache\\)$')",
+      "WebSearch",
+      "Bash(dotnet --version)",
+      "Bash(dotnet tool *)",
+      "Bash(dotnet ef *)",
+      "Bash(python3 -c \"import uuid; [print\\(uuid.uuid4\\(\\)\\) for _ in range\\(80\\)]\")",
+      "PowerShell(1..90 | ForEach-Object { [guid]::NewGuid\\(\\).ToString\\(\\) })",
+      "Bash(dotnet build *)",
+      "Read(//tmp/**)",
+      "Bash(rm -f /tmp/seed_check.sql && dotnet ef migrations script Inicial SeedDadosExemploB3 --project GestaoAtivos.Infraestrutura --startup-project GestaoAtivos.API --context GestaoAtivosContexto -o /tmp/seed_check.sql 2>&1 | tail -20 && wc -l /tmp/seed_check.sql)",
+      "Bash(ASPNETCORE_URLS=\"http://localhost:5276\" nohup dotnet run --no-launch-profile)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(curl -s --retry 10 --retry-delay 2 --retry-connrefused http://localhost:5276/api/posicoes/carteira -o /tmp/carteira.json -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s --retry 15 --retry-delay 2 --retry-connrefused http://localhost:5276/api/posicoes/carteira -o /tmp/carteira.json -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s http://localhost:5276/api/posicoes -w \"\\\\nHTTP %{http_code}\\\\n\" -o /tmp/posicoes.json)",
+      "Bash(curl -s http://localhost:5276/api/ativos -w \"\\\\nHTTP %{http_code}\\\\n\" -o /tmp/ativos.json)",
+      "Bash(curl -s \"http://localhost:5276/api/dividendos/resumo\" -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(curl -s \"http://localhost:5276/api/dividendos?ativoId=920a4472-83a5-4ad3-ba06-7f0b7f0ae317\" -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(pkill -f \"GestaoAtivos.API.dll\")",
+      "Bash(pkill -f \"dotnet run\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5276/api/ativos --max-time 3)",
+      "Bash(kill 1094)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5276/api/ativos --max-time 3)"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}
