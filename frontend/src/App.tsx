@@ -4,6 +4,7 @@ import { AtivosPage } from './pages/AtivosPage';
 import { CarteiraPage } from './pages/CarteiraPage';
 import { DividendosPage } from './pages/DividendosPage';
 import { OperacoesPage } from './pages/OperacoesPage';
+import { PainelPage } from './pages/PainelPage';
 import { TiposAtivoPage } from './pages/TiposAtivoPage';
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
     <Routes>
       <Route element={<LayoutPrincipal />}>
         <Route path="/" element={<CarteiraPage />} />
+        <Route path="/painel" element={<PainelPage />} />
         <Route path="/ativos" element={<AtivosPage />} />
         <Route path="/operacoes" element={<OperacoesPage />} />
         <Route path="/dividendos" element={<DividendosPage />} />
